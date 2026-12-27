@@ -68,7 +68,9 @@ if (size > 0) {
         slots[idx] = s + 1;
         hashes[idx] = hh;
         w -= len + 1;
-        if (len < 24) {
+        // Short lines are copied byte by byte: for a handful of bytes
+        // that beats a native copy call; long lines go through copy.
+        if (len < 32) {
           for (let j = 0; j <= len; j++) out[w + j] = buf[s + j];
         } else {
           buf.copy(out, w, s, end + 1);
